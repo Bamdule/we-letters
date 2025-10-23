@@ -1,0 +1,25 @@
+# 테스트 환경을 위한 Spring Boot 설정
+spring:
+  # H2 데이터베이스 설정
+  datasource:
+    # 인메모리 모드로 H2 DB를 사용하며, DB 이름은 testdb로 지정
+    url: jdbc:h2:mem:testdb
+    driver-class-name: org.h2.Driver
+    username: sa # H2 기본 사용자 이름
+    password:    # H2 기본 비밀번호는 없음
+
+  # JPA (Java Persistence API) 설정
+  jpa:
+    # Hibernate가 DDL(데이터 정의어)을 처리하는 방식 설정
+    # create-drop: 테스트 시작 시 스키마를 생성하고, 종료 시 삭제
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        # 콘솔에 SQL 쿼리를 보기 좋게 출력
+        format_sql: true
+    # DDL 쿼리를 콘솔에 표시 (디버깅 시 유용)
+    show-sql: true
+
+jwt:
+  secret: V2hhdCBpcyB0aGUgYW5zd2VyIHRvIGxpZmUgdGhlIHVuaXZlcnNlIGFuZCBldmVyeXRoaW5nPw==
